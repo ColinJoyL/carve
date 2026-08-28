@@ -1,0 +1,20 @@
+[Unit]
+Description=Cloudflare quick-tunnel for Carve API
+# Independent of carve-api so API restarts don't rotate the tunnel URL.
+# Tunnel forwards to localhost:8787; if the API is down it returns 502.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=azureuser
+WorkingDirectory=/data/carve
+# Wrapper script writes the URL to tunnel_url.txt once it appears in the log.
+ExecStart=/data/carve/scripts/systemd/run_tunnel.sh
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:/data/carve/logs/tunnel.log
+StandardError=append:/data/carve/logs/tunnel.log
+
+[Install]
+WantedBy=multi-user.target

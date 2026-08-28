@@ -1,0 +1,17 @@
+[Unit]
+Description=Carve tunnel keepalive — pings the public tunnel URL every 30s to prevent Cloudflare quick-tunnel cold starts
+After=network-online.target carve-tunnel.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=azureuser
+WorkingDirectory=/data/carve
+ExecStart=/data/carve/scripts/systemd/run_keepalive.sh
+Restart=on-failure
+RestartSec=30
+StandardOutput=append:/data/carve/logs/keepalive.log
+StandardError=append:/data/carve/logs/keepalive.log
+
+[Install]
+WantedBy=multi-user.target

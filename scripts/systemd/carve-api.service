@@ -1,0 +1,20 @@
+[Unit]
+Description=Carve API (FastAPI + uvicorn) on port 8787
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=azureuser
+WorkingDirectory=/data/carve
+Environment=PYTHONPATH=backend
+Environment=HF_HOME=/data/hf_cache
+Environment=UV_CACHE_DIR=/data/uv_cache
+ExecStart=/data/carve/.venv/bin/uvicorn carve.api.main:app --host 127.0.0.1 --port 8787 --log-level info
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/data/carve/logs/api.log
+StandardError=append:/data/carve/logs/api.log
+
+[Install]
+WantedBy=multi-user.target

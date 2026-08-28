@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env.local
+.DS_Store
+.vercel
+# Local one-off Playwright snapshot scripts (created during QA passes,
+# kept around locally for re-running but not worth tracking).
+_snap_*.mjs
+.env*

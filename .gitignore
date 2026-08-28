@@ -1,0 +1,44 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/storage/
+!backend/carve/storage/
+weights/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+.env
+.env.local
+.DS_Store
+*.swp
+*.swo
+node_modules/
+dist/
+build/
+*.egg-info/
+sample_inputs/*
+!sample_inputs/.gitkeep
+# Playwright per-run artefacts (traces, screenshots, .last-run.json).
+# Already ignored in frontend/.gitignore but a stray run from the repo
+# root drops a sibling test-results/ next to backend/ and frontend/.
+test-results/
+playwright-report/
+
+# Session work artifacts (briefs, plans, patches, screenshots) — not source
+/_artifacts/
+
+# Local download / scratch outputs (a 3.9GB "untitled folder" was once committed)
+/untitled folder/
+/untitled*/
+
+# Next.js local env files (.env.production.local slipped into history once)
+.env*.local
+
+# One-off local patch/smoke scripts (run once, kept locally)
+/_apply_maps_patch.py
+/_smoke_maps.py
